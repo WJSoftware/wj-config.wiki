@@ -33,10 +33,11 @@ source of hierarchical configuration data.
 There are many data source types available to you out of the box:
 
 | Data Source | Add With | Description |
+| - | - | - |
 | Object | `addObject()` | Adds the provided object as a data source. |
 | Dictionary | `addDictionary()` | Adds the provided **flat** object as a data source. |
 | Environment | `addEnvironment()` | Adds the provided **flat** object as data source, assuming it follows the environment naming convention. |
-| Fetched Object | 'addFetchedConfig()' | Adds the object fetched from the provided URL as a data source. |
+| Fetched Object | `addFetchedConfig()` | Adds the object fetched from the provided URL as a data source. |
 | JSON | `addJson()` | Adds the provided JSON string as a data source. |
 | Single Value | `addSingleValue()` | Adds the provided key and value pair as a data source. |
 
@@ -244,9 +245,9 @@ async function init() {
 init();
 ```
 
-### React/Vue Example
+### Browser Example
 
-This example would be for browser-based projects, not just React or Vue.
+This example would be for browser-based projects.  It works for React, Vue and many others.
 
 ```javascript
 import wjConfig, { Environment } from "wj-config";
@@ -302,10 +303,11 @@ This would be the end of the introduction.  This has covered only the very basic
 offers.  There are many other advanced features to explore:
 
 + Automatic URL-building functions.
++ Adding configuration values using environment variables.
 + Conditionally adding data sources.
-+ Data source tracing.
 + Per-trait configuration to avoid creating multiple combinations of environment and per-XXX (region, tenant, 
 language, etc.) configuration files.
 + Other ways to do per-environment configuration for fine control.
++ Data source tracing as a debugging tool.
 
 Keep reading the Wiki to master this package.
