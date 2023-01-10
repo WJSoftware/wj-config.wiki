@@ -1,3 +1,3 @@
 # English
-## [Introduction](Introduction)
-## [Condition Data Sources](Condition-Data-Sources)
+## [Introduction](wiki/Introduction)
+## [Condition Data Sources](wiki/Condition-Data-Sources)
