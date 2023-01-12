@@ -1,7 +1,8 @@
 # Introduction
 
-JavaScript configuration module for browser and server projects that works like .Net configuration where any number of 
-data sources are merged and environment variables can contribute/overwrite values by following a naming convention.
+`wj-config` is a JavaScript configuration module for browser and server projects that works like .Net configuration 
+where any number of data sources are merged and environment variables can contribute/overwrite values by following a 
+naming convention.
 
 ## Important Notes
 
@@ -11,7 +12,9 @@ adhere to modern JavaScript/NodeJS standards.
 1. The package has been developed using TypeScript and transpiled to **ES Modules**.  Your project must support the 
 use of ES Modules.
 2. Building the configuration object is an asynchronous operation, so 
-[top level await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#top_level_await) is highly recommended.
+[top-level await](
+    2do
+) is highly recommended.
 3. The minimum supported **NodeJS** version is: ![NodeJS Minimum Version](https://img.shields.io/node/v/wj-config?style=social)
 
 ## Installing wj-config
@@ -36,8 +39,8 @@ There are many data source types available to you out of the box:
 | - | - | - |
 | Object | `addObject()` | Adds the provided object as a data source. |
 | Dictionary | `addDictionary()` | Adds the provided **flat** object as a data source. |
-| Environment | `addEnvironment()` | Adds the provided **flat** object as data source, assuming it follows the environment naming convention. |
-| Fetched Object | `addFetchedConfig()` | Adds the object fetched from the provided URL as a data source. |
+| Environment | `addEnvironment()` | Adds the provided **flat** object as a data source, assuming it follows the environment naming convention. |
+| Fetched Object | `addFetched()` | Adds the object fetched from the provided URL as a data source. |
 | JSON | `addJson()` | Adds the provided JSON string as a data source. |
 | Single Value | `addSingleValue()` | Adds the provided key and value pair as a data source. |
 
@@ -62,7 +65,7 @@ discouraged.  Why?  Because it complicates things.  Building the configuration o
 will need IIFE's, promise chaining or something similar.
 
 ```javascript
-import wjConfig, { Environment } from "wj-config";
+import wjConfig from "wj-config";
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myListOfEnvironments = [
@@ -71,9 +74,8 @@ const myListOfEnvironments = [
     'Prod'
 ];
 
-const env = new Environment(process.env.NODE_ENV, myListOfEnvironments);
 const config = await wjConfig()
-    .includeEnvironment(env)
+    .includeEnvironment(process.env.NODE_ENV, myListOfEnvironments)
     .addObject(mainConfig).name('Main')
     .addPerEnvironment((b, e) => b.addObject(() => loadJsonFile(`./config.${e}.json`)))
     .addEnvironment(process.env)
@@ -89,8 +91,9 @@ This is what is happening here:
 
 1. The main function `wjConfig` is imported as well as the `Environment` class.
 2. The base project configuration JSON file `./config.json` is imported.
-3. The list of possible environment names is defined.  This is important and helpful.  Read
-2do for details
+3. The list of possible environment names is defined.  This is important and helpful.  Read 
+[The Environment Class](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Class) for 
+details.
 4. A new environment object is created by passing the current environment name and the list of possible environment 
 names.
 5. The `wjConfig()` function is executed in order to obtain the builder object.
@@ -190,7 +193,7 @@ And it would look like this for "Prod":
     "database": {
         "server": "my-prod-server.example.com",
         "port": 3223
-        "trustedConnection": true
+        "trustedConnection": false,
         "userId": "sys-id"
     },
     "logging": {
@@ -217,10 +220,9 @@ const myListOfEnvironments = [
 ];
 
 module.exports = (async function() {
-    const { default: wjConfig, Environment } = await import('wj-config');
-    const env = new Environment(process.env.NODE_ENV, myListOfEnvironments);
+    const { default: wjConfig } = await import('wj-config');
     return wjConfig()
-        .includeEnvironment(env)
+        .includeEnvironment(process.env.NODE_ENV, myListOfEnvironments)
         .addObject(mainConfig).name('Main')
         .addPerEnvironment((b, e) => b.addObject(() => loadJsonFile(`./config.${e}.json`)))
         .addEnvironment(process.env)
@@ -250,7 +252,7 @@ init();
 This example would be for browser-based projects.  It works for React, Vue and many others.
 
 ```javascript
-import wjConfig, { Environment } from "wj-config";
+import wjConfig from "wj-config";
 import mainConfig from './config.json';
 
 const myListOfEnvironments = [
@@ -259,9 +261,8 @@ const myListOfEnvironments = [
     'Prod'
 ];
 
-const env = new Environment(window.env.APP_ENV, myListOfEnvironments);
 const config = await wjConfig()
-    .includeEnvironment(env)
+    .includeEnvironment(process.env.NODE_ENV, myListOfEnvironments)
     .addObject(mainConfig).name('Main')
     .addPerEnvironment((b, e) => b.addFetchedConfig(`./config.${e}.json`))
     .addEnvironment(window.env)
@@ -276,11 +277,9 @@ It is basically identical to the NodeJS **ES Modules** version structure-wise.  
 2. There is no `process.env` anywhere in browser projects.  We have replaced it with `window.env`.
 3. The "environment variable" holding the environment name is named `APP_ENV`.
 
-The only mystery here is that `window.env` thing because this is not a standard feature.
-
-This `window.env` is an **opínionated** way of adding the concept of environment variables to a browser-based project.
-
-It works by creating a simple JS file that defines `window.env`:
+The only mystery here is that `window.env` thing because this is not a standard feature in web browsers.  This 
+`window.env` is an **opínionated** way of adding the concept of environment variables to a browser-based project.  It 
+works by creating a simple JS file that defines `window.env`:
 
 ```javascript
 window.env = {
@@ -295,7 +294,7 @@ If you would like to read about a way of doing this in Kubernetes, head to the
 [deployment](https://github.com/WJSoftware/wj-config/tree/main/deployment) folder in this repository.
 
 This `env.js` file would be included using a `<script>` HTML tag in all pages of the application.  If the project is a 
-SPA application, then just add it to the index page.
+SPA (Single Page Application), then just add it to the index page.
 
 ---
 
@@ -304,10 +303,11 @@ offers.  There are many other advanced features to explore:
 
 + Automatic URL-building functions.
 + Adding configuration values using environment variables.
++ Environment object to obtain information about the current environment.
 + Conditionally adding data sources.
 + Per-trait configuration to avoid creating multiple combinations of environment and per-XXX (region, tenant, 
 language, etc.) configuration files.
 + Other ways to do per-environment configuration for fine control.
-+ Data source tracing as a debugging tool.
++ Data source tracing as a debugging tool for configuration values.
 
 Keep reading the Wiki to master this package.
