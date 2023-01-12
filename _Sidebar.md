@@ -1,7 +1,6 @@
 Contents
 
   * English
-    * [Home](https://github.com/WJSoftware/wj-config/wiki/English__Home)
     * Theory
       * [Introduction](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Introduction)
       * [The Environment Class](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Class)
