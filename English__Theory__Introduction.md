@@ -12,9 +12,8 @@ adhere to modern JavaScript/NodeJS standards.
 1. The package has been developed using TypeScript and transpiled to **ES Modules**.  Your project must support the 
 use of ES Modules.
 2. Building the configuration object is an asynchronous operation, so 
-[top-level await](
-    2do
-) is highly recommended.
+[top-level await](https://github.com/WJSoftware/wj-config/wiki/English__JavaScript-Concepts__Top-Level-Await) is 
+highly recommended.
 3. The minimum supported **NodeJS** version is: ![NodeJS Minimum Version](https://img.shields.io/node/v/wj-config?style=social)
 
 ## Installing wj-config
@@ -89,18 +88,17 @@ export default config;
 
 This is what is happening here:
 
-1. The main function `wjConfig` is imported as well as the `Environment` class.
+1. The main function `wjConfig` is imported.
 2. The base project configuration JSON file `./config.json` is imported.
 3. The list of possible environment names is defined.  This is important and helpful.  Read 
 [The Environment Class](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Class) for 
 details.
-4. A new environment object is created by passing the current environment name and the list of possible environment 
-names.
-5. The `wjConfig()` function is executed in order to obtain the builder object.
-6. The builder is instructed to use the environment object we created as its source of environment information.
-7. The base configuration data is added using `addObject()`; the name `Main` is assigned to it for tracing purposes.
+4. The `wjConfig()` function is executed in order to obtain the builder object.
+5. The builder is given the environment information:  The current environment, coming from the `NODE_ENV` environment 
+variable, and the list of possible environment names.
+6. The base configuration data is added using `addObject()`; the name `Main` is assigned to it for tracing purposes.
 8. The special shortcut function `addPerEnvironment` is used to add data sources for each of the possible environment 
-names defined inside the environment object that we provided in step 6.
+names given to the builder object.
 9. The list of environment variables available through `process.env` are added as the environment data source.
 10. The builder is instructed to build the final configuration object.
 11. The final configuration object is exported.
@@ -109,7 +107,8 @@ Because later data sources have the potential to override data in earlier data s
 sources are specified is important.  The order shown in the example is the typical one:
 
 1. A main, or base, data source that contains the most common settings across all environments.
-2. A per-environment data source that does specific overrides where needed, such as a database server name.
+2. A per-environment data source that does specific overrides (or even data additions) where needed, such as a 
+database server name.
 3. Environment variables that can be used to override any setting without the need to change the configuration JSON 
 files, and therefore avoid re-building the application in any way, such as re-creating a Docker image.
 
@@ -209,6 +208,10 @@ import config from "./config.js";
 console.log('Application Title: %s', config.app.title);
 ```
 
+> **IMPORTANT**:  In order to support you, the developer, the current environment's name *must* exist in the list of 
+> possible environment names.  If you provide a current environment's name that is not found in the list of possible 
+> environments, a runtime error will be thrown.  This protects you from typos.
+
 Ok, without further ado, here's the **CommonJS** version of the `config.js` module:
 
 ```javascript
@@ -249,7 +252,7 @@ init();
 
 ### Browser Example
 
-This example would be for browser-based projects.  It works for React, Vue and many others.
+This example would be for browser-based projects.  It works for **React**, **Vue** and many others.
 
 ```javascript
 import wjConfig from "wj-config";
@@ -264,7 +267,7 @@ const myListOfEnvironments = [
 const config = await wjConfig()
     .includeEnvironment(process.env.NODE_ENV, myListOfEnvironments)
     .addObject(mainConfig).name('Main')
-    .addPerEnvironment((b, e) => b.addFetchedConfig(`./config.${e}.json`))
+    .addPerEnvironment((b, e) => b.addFetched(`/config.${e}.json`))
     .addEnvironment(window.env)
     .build();
 
@@ -273,7 +276,7 @@ export default config;
 
 It is basically identical to the NodeJS **ES Modules** version structure-wise.  The differences are:
 
-1. There is no loading of configuration JSON files.  The environment-specific files are fetched instead.
+1. There is no loading of configuration JSON files from disk.  The environment-specific files are fetched instead.
 2. There is no `process.env` anywhere in browser projects.  We have replaced it with `window.env`.
 3. The "environment variable" holding the environment name is named `APP_ENV`.
 

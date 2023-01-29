@@ -2,7 +2,7 @@
 
 `wj-config` has been designed to collect all the information about environments in a single object, and this object 
 serves as the single source of truth for environment information.  This object is used internally by the package to 
-provide certain features, and it also exposes it to the consumer so logic that is environment-specific or 
+provide certain features, and it is also exposed to the consumer so logic that is environment-specific or 
 environment-aware can be easily coded.
 
 This, like all other features of the package, is an opt-in feature and will only be present if the consumer of the 
@@ -17,7 +17,7 @@ There are two ways to include this handy environment object in the final configu
 
 ### Creating an Environment Object
 
-This (the first choice) is probably the most common one because most of the time, building the configuration requires 
+This (the first choice) is probably the more common one because often times, building the configuration requires 
 knowledge of the current environment.
 
 ```javascript
@@ -48,12 +48,16 @@ The latter might be confusing:  Why do we want to specify all possible environme
 
 1. It allows the package to create handy testing functions for each environment (see [Environment Testing](#environment-testing)).
 2. It enables the use of the shortcut builder function `addPerEnvironment()`.
-3. It enables environment coverage (see 
-2do ) checking.
+3. It enables environment coverage checking (see 
+2do ).
 4. It assists you, the developer, in catching any mistyped environment names.
 
 The list of environments is actually optional.  If not provided, then the default list of environments is used.  This 
 default list contains:  `Development`, `PreProduction` and `Production`.
+
+> **IMPORTANT**:  Even though providing the list of environment is optional, you are **required** to provide as 
+*current environment name* a name that is in the list of possible environments, be it the default list or the list 
+you provide.  Long story short, as best practice, enumerate all your environments.
 
 The typical use case looks something like this:
 
@@ -74,7 +78,7 @@ const config = await wjConfig()
     .addObject(mainConfig).name('Main')
     // Use the environment object to build your environment-specific data source.
     // This is referred to as "Classic" per-environment configuration.
-    .addFetchedConfig(`./config.${env.current.name}.json`, false)
+    .addFetched(`./config.${env.current.name}.json`, false)
     .build();
 
 export default config;
@@ -90,11 +94,11 @@ import wjConfig from "wj-config";
 
 const config = await wjConfig()
     .includeEnvironment('myCurrentEnvironment', [
-    'My',
-    'List',
-    'Of',
-    'Possible',
-    'Environments'
+        'My',
+        'List',
+        'Of',
+        'Possible',
+        'Environments'
     ])
     ...
     .build();
@@ -107,7 +111,7 @@ This is the preferred way to go when you opt for the "Conditional" per-environme
 
 ## Functionality Provided by Environment
 
-Ok, so we've seen one piece of information comming out of the environment object:  The current environment's name.
+Ok, so we've seen one piece of information coming out of the environment object:  The current environment's name.
 
 Let's see about all the available functionality.
 
@@ -120,9 +124,8 @@ The `name` property returns the current environment's name and this is what is s
 [Creating an Environment Object](#creating-an-environment-object) section.  Yes, its data type is `string`.
 
 The `traits` property, on the other hand, is far more interesting:  It can be a number or it can be an array of 
-strings.  It is used in [Per-Trait Configuration](
-    2do
-) and basically contains the list of all traits assigned to the current environment.
+strings.  It is used in [Per-Trait Configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Per-Trait-Configuration) 
+and basically contains the list of all traits assigned to the current environment.
 
 While **traits** is a concept developed to facilitate configuration building, it is not limited to configuration 
 building.  The `traits` property can be tested at any time for the presence of traits anywhere in your project, if you 
@@ -149,8 +152,10 @@ interface if the client has paid for them.
 
 #### Step 1:  Define the Premium Trait
 
-Individual traits can be **bitmasked** numbers or strings, making the value of the `traits` property a number or an 
-array of strings because it is meant to hold *all* traits (plural form).  Let's define a traits enumeration.
+Individual traits can be **bitmasked** numbers or can be strings, making the value of the `traits` property a number 
+or an array of strings because it is meant to hold *all* traits (plural form).  Let's define a traits enumeration.  Why if 
+we only need the `Premium` trait?  Because you might want to define more traits in the future.  Preparing an 
+enumeration from day 1 is just good practice.
 
 ```javascript
 export default Object.freeze({
@@ -173,11 +178,7 @@ if (environment.hasTraits(myTraits.Premium)) {
 }
 ```
 
-#### Step 3:  There Are No More Steps
-
-Simple, indeed:  Trait testing is straightforward and very helpful.
-
-To actually define the current environment traits, continue reading.
+That's it.  This is how traits essentially work.
 
 ### Defining the Current Environment's Traits
 
@@ -185,7 +186,7 @@ To define traits for the current environment, pass an object to the Environment 
 current environment name.  The shape of this object must satisfy the `IEnvironmentDefinition` interface.
 
 To do this, you may create a new `EnvironmentDefinition` object, or just a POJO object with the `name` and `traits` 
-property:
+properties:
 
 ```javascript
 import wjConfig, { Environment, EnvironmentDefinition } from "wj-config";
