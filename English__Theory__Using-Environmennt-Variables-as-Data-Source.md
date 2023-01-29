@@ -33,7 +33,7 @@ const config = await wjConfig()
 export default config;
 ```
 
-This example builds on the conditional per-environment example discussed [here](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Per-Environment-Configuration.md#using-addperenvironment) 
+This example builds on the conditional per-environment example discussed [here](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Per-Environment-Configuration#using-addperenvironment) 
 and adds the line `.addEnvironment(process.env, 'APP_')`.  The source is added last, so it means that values coming 
 from environment variables have the highest priority, and in the event of collision, the values defined in environment 
 variables will have precedence over any other values.  The example is for a NodeJS application.
