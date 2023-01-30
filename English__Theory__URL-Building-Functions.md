@@ -553,7 +553,7 @@ syntax (using `&` between value pairs and `=` between the key and value of indiv
 The string **must not** include the starting question mark (`?`) or a starting ampersand (`&`) and must have been 
 properly URL-encoded.
 
-This is the typical option when using [Kendo UI's toODataString](https://www.telerik.com/kendo-react-ui/components/dataquery/api/State/) 
+This is the typical option when using [Kendo UI's toODataString](https://www.telerik.com/kendo-react-ui/components/dataquery/api/toODataString/) 
 function.  This function returns the OData query string ready to go.  Pass it as is to the URL-building function and 
 voilá, you got yourself a URL with an OData-compliant query string.
 
