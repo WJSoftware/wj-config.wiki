@@ -48,8 +48,7 @@ The latter might be confusing:  Why do we want to specify all possible environme
 
 1. It allows the package to create handy testing functions for each environment (see [Environment Testing](#environment-testing)).
 2. It enables the use of the shortcut builder function `addPerEnvironment()`.
-3. It enables environment coverage checking (see 
-2do ).
+3. It enables environment coverage checking (see [Using forEnvironment()](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Per-Environment-Configuration#using-forenvironment)).
 4. It assists you, the developer, in catching any mistyped environment names.
 
 The list of environments is actually optional.  If not provided, then the default list of environments is used.  This 
@@ -107,7 +106,7 @@ export default config;
 ```
 
 This is the preferred way to go when you opt for the "Conditional" per-environment configuration (see 
-2do ).
+[here](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Per-Environment-Configuration#conditional-per-environment-configuration)).
 
 ## Functionality Provided by Environment
 
