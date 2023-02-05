@@ -23,8 +23,8 @@ La recomendación es empezar con la sección **Teoría** y luego, si así lo des
 pero mientras se lee la teoría se obtiene conocimiento de las 3 fuentes de datos más comunes:  `Object`, `Fetched` y 
 `Environment`.
 
-La sección **Conceptos de JavaScript** provee un poco de información adicional acereca de JavaScript necesario para 
-usar o entender apropiadamente `wj-config`.
+La sección **Conceptos de JavaScript** provee un poco de información adicional acereca de conocimiento de JavaScript 
+necesario para usar o entender apropiadamente `wj-config`.
 
 Seleccione el tema de [Introducción](https://github.com/WJSoftware/wj-config/wiki/Español__Teoría__Introducción) a la 
 derecha para continuar en español.
