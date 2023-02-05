@@ -26,5 +26,5 @@ pero mientras se lee la teoría se obtiene conocimiento de las 3 fuentes de dato
 La sección **Conceptos de JavaScript** provee un poco de información adicional acereca de JavaScript necesario para 
 usar o entender apropiadamente `wj-config`.
 
-Seleccione el tema de [Introducción](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Introduction) a la 
+Seleccione el tema de [Introducción](https://github.com/WJSoftware/wj-config/wiki/Español__Teoría__Introducción) a la 
 derecha para continuar en español.
