@@ -15,6 +15,8 @@ topic sidebar to the right to continue in English.
 
 ---
 
+## Español
+
 El wiki está dispoinible en inglés y español.  Ambos están en desarrollo y usualmente se actualizan durante los fines 
 de semana.
 
@@ -26,5 +28,5 @@ pero mientras se lee la teoría se obtiene conocimiento de las 3 fuentes de dato
 La sección **Conceptos de JavaScript** provee un poco de información adicional acereca de conocimiento de JavaScript 
 necesario para usar o entender apropiadamente `wj-config`.
 
-Seleccione el tema de [Introducción](https://github.com/WJSoftware/wj-config/wiki/Español__Teoría__Introducción) a la 
-derecha para continuar en español.
+Seleccione el tema de [Introducción](https://github.com/WJSoftware/wj-config/wiki/Español__Teoría__Introducción) en la 
+barra de navegación a la derecha para continuar en español.
