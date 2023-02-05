@@ -170,6 +170,4 @@ const config = await wjConfig()
 export default config;
 ```
 
-The detailed explanation can be found [here](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources.md#
-2do
-).
+The detailed explanation can be found [here](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources#about-performance-while-conditioning).
