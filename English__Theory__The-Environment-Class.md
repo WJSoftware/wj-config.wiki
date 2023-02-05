@@ -138,7 +138,7 @@ As stated in the previous section, the current environment can be assigned trait
 tested for whatever reason.  If you find the use of traits helpful for your project development, you'll find 2 
 trait-testing functions in the Environment object:  `hasTraits()` and `hasAnyTrait()`.
 
-The `hasTraits()` function returns `true` if the current environment's traits contain **all** of the specified  traits.
+The `hasTraits()` function returns `true` if the current environment's traits contain **all** of the specified traits.
 
 The `hasAnyTrait()` function returns `true` if the current environment's traits contain **any** of the specified 
 traits.
@@ -192,7 +192,8 @@ properties:
 import wjConfig, { Environment, EnvironmentDefinition } from "wj-config";
 import mainConfig from './config.json';
 
-const myCurTraits = 7; // Bitmasked value of all traits assigned to the current environment.
+// Bitmasked value of all traits assigned to the current environment:
+const myCurTraits = parseInt(someEnvironmentVariable);
 const curEnv = new EnvironmentDefinition('myCurrentEnvironment', myCurTraits);
 // Pass the current environment definition as first argument.
 const env = new Environment(curEnv, [
@@ -210,6 +211,11 @@ const config = await wjConfig()
 
 export default config;
 ```
+
+The variable `someEnvironmentVariable` represents any mechanism that your project uses to communicate the traits you 
+want assigned to this deployed instance of the application.  It typically would be a defined environment variable, but 
+remember that in browser applications there is no environment, so it would be, for example, an artificial environment 
+in, say, `window.env`.
 
 ### Environment Testing
 
