@@ -12,6 +12,13 @@ Contents
       * [Data Source Tracing](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Data-Source-Tracing)
     * JavaScript Concepts
       * [Top Level Await](https://github.com/WJSoftware/wj-config/wiki/English__JavaScript-Concepts__Top-Level-Await)
+    * Data Sources
+      * [Dictionary](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__Dictionary)
+      * [Environment](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__Environment)
+      * [Fetched](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__Fetched)
+      * [JSON](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__JSON)
+      * [Object](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__Object)
+      * [Single Value](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__Single-Value)
   * Español
     * Teoría
       * [Introducción](https://github.com/WJSoftware/wj-config/wiki/Español__Teoría__Introducción)
