@@ -1,6 +1,6 @@
 #  Per-Trait Configuration
 
-Per-Trait configuration is a specialization of *[conditional configuration](https://github.com/WJSoftware/wj-config/wiki/Condition-Data-Sources)* 
+Per-Trait configuration is a specialization of *[conditional configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources)* 
 and works by defining traits that are applied to the current environment.  Then, data sources are included or excluded 
 based on the presence of the various traits in the current environment.
 
@@ -69,7 +69,7 @@ const myTraits = Object.freeze({
 
 ## Assign Traits to the Current Environment
 
-This is explained in full [here](https://github.com/WJSoftware/wj-config/wiki/The-Environment-Class#defining-the-current-environments-traits) 
+This is explained in full [here](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Class#defining-the-current-environments-traits) 
 and its example is reproduced here, including this time the parsing one would do for string traits:
 
 ```javascript
