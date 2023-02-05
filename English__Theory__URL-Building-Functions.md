@@ -1,11 +1,11 @@
 # URL-Building Functions
 
 One of the greatest features of `wj-config` is its automatic URL-building functions.  The package adds to the final 
-configuration object functions that, when called, return a properly constructed relative or absolute URL's using the 
+configuration object functions that, when called, return properly constructed relative or absolute URL's using the 
 data found in the provided configuration data sources.
 
 This feature relieves the developer from all forms of string concatenation chores to create proper URL's, including 
-any needs for URL encoding.
+any need for URL encoding.
 
 ## Including URL-Building Functions
 
@@ -38,12 +38,12 @@ But I suppose this doesn't make much sense right now.  How does the package know
 or how is the information actually specified?  How does it know how many URL functions are needed?
 
 The answer to all these questions are revealed in the following sections where the second part of the job is 
-thoroughly explained.
+thoroughly explained:  How to specify URL data.
 
 ## The Structure of the URL Configuration Data
 
 It is a common practice to specify URL's through the application's configuration system because, normally, at least 
-part of the data needed to build the URL's is environment-specific.  Fore example, it is a very common thing to 
+part of the data needed to build the URL's is environment-specific.  For example, it is a very common thing to 
 require a different host name across the different environments.
 
 URL-building functions use the information found in very specific sections of the final configuration object to work 
@@ -149,8 +149,8 @@ So what's next?  Define specific URL's.  Let's ammend the configuration JSON:
 We have now added a third property to our sub-objects.  This property name is **not** special in any way, and we could have used pretty much any other name, such as `start` or `dog`.
 
 Whenever a property of type `string` that is not a reserved property is found within the URL root node or any sub-node 
-is automatically transformed to a URL-building function that uses its string value as **path**.  Because 
-our example provides empty strings, the path is, well, nothing, and this means that the functions will be returning 
+is automatically transformed to a URL-building function that uses its string value as **path segment**.  Because our 
+example provides empty strings, the path is, well, nothing, and this means that the functions will be returning 
 the website's homepage or home URL:  `https://countryflagsapi.com` and `https://restcountries.com`.
 
 Let's see how the final configuration object looks like for this ammended configuration JSON:
@@ -584,7 +584,7 @@ also be used in combination of query strings defined in configuration, like the 
 }
 ```
 
-We could do this:
+With this configuration JSON, we could do this:
 
 ```javascript
 import config from './config.js';
@@ -622,7 +622,8 @@ export default function MyComponent({ entity }) {
             const response = await fetch(dataUrl);
             const data = await response.json();
             setData(data);
-        }
+        };
+        loadData();
     }, []);
 }
 ```
@@ -675,7 +676,7 @@ things like timeouts or retry counts in nodes because those are usually numbers:
 
 The above example has defined 3 timeout values at 3 different positions.  The idea would be to apply the timeout value 
 at the `api` level if no other (more specific) timeout value is found.  The one found under `users` would override the 
-one found in `api` and applies for all user-related URL's when being fetched.  Similarly, the one found in `orders` 
+one found in `api` and applies for all user-related URL's while being fetched.  Similarly, the one found in `orders` 
 apply to the URL's found in that node.
 
 But what about individual URL configuration?  That's tricky, but possible.  One way to do this would look like this:
