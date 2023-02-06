@@ -10,7 +10,7 @@ Building the final configuration object is an *asynchronous* operation by design
 such as fetching configuration from an HTTP server.
 
 Strictly speaking, it is not a hard requirement.  As seen in the examples in `wj-config`'s repository, or even  the 
-[introductory page](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Introduction.md#building-your-configuration-module) 
+[introductory page](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Introduction#building-your-configuration-module) 
 in this wiki, it is possible to use `wj-config` in **CommonJS** modules.  The syntax, in turn, suffers.
 
 At the time this documment was written, all major browsers supported top-level awaits as seen in the 
