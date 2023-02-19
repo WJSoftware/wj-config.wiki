@@ -10,7 +10,7 @@ As with all other data sources, there is a specialized `addJson()` method in the
 with this job.  This function defines three parameters in the form of 1 overload:
 
 ```typescript
-        addJson(json: string | (() => string), jsonParser?: JSON, reviver?: (this: any, key: string, value: any) => any): IBuilder;
+addJson(json: string | (() => string), jsonParser?: JSON, reviver?: (this: any, key: string, value: any) => any): IBuilder;
 ```
 
 1. The first one is the JSON string or a function that returns the JSON string.

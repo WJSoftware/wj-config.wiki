@@ -48,7 +48,7 @@ The first part is **not** protected.  If the host name is unknown, an error will
 the server is down, an error will occur.  This will stop your code regardless of the value of the `required` 
 parameter.  This parameter only protects for the second part of the fetching operation.
 
-The second part, however, is "protected" by the `required` parameter.  Once the HTTP server sends a response, the 
+The second part, as stated, is "protected" by the `required` parameter.  Once the HTTP server sends a response, the 
 response data is extracted and parsed into an object, which will be the object that will contribute to the final 
 configuration object.  If, however, an error occurs during parsing, or the server responds with HTTP status code 204 
 or a non-200 status code, the value of `required` is consulted:

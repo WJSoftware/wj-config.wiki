@@ -16,7 +16,7 @@ assists with this job.  This function defines two parameters in one overload:
 addEnvironment(env: IConfig | (() => ICoreConfig), prefix?: string): IBuilder;
 ```
 
-1. The dictionary object, or a function that returns the dictionary object.
+1. The environment object, or a function that returns the environment object.
 2. Optional prefix.  If not specified, it will be `OPT_`.
 
 The first one is the main data parameter.  As with all other data sources, it may take the environment object directly 
