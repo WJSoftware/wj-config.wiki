@@ -96,7 +96,7 @@ specified during configuration construction.  Using the example above, the name 
 There is no limit to the number of node names that the variable can have as long as the host system allows it.
 
 > **IMPORTANT**:  JavaScript is a case-sensitive language, so the environment variable's name must match the 
-JavaScript expected name, exactly.  Using all-capital names probably won't work.
+> JavaScript expected name, exactly.  Using all-capital names probably won't work.
 
 It is possible to **not** specify any hierarchy at all, in which case the value will be imported at the root level of 
 the final configuration object.  As example, the environment variable `APP_test=Hi!` will create the `test` property 
