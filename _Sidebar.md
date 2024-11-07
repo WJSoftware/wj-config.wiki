@@ -3,7 +3,8 @@ Contents
   * English
     * Theory
       * [Introduction](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Introduction)
-      * [The Environment Class](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Class)
+      * [TypeScript and wj-config](https://github.com/WJSoftware/wj-config/wiki/English__Theory__TypeScript-and-wj-config)
+      * [The Environment Object](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Object)
       * [Per Environment Configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Per-Environment-Configuration)
       * [Using Environmennt Variables as Data Source](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Using-Environmennt-Variables-as-Data-Source)
       * [URL Building Functions](https://github.com/WJSoftware/wj-config/wiki/English__Theory__URL-Building-Functions)

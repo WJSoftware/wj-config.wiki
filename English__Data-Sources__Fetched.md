@@ -1,7 +1,7 @@
 # Fetched Data Source
 
-`wj-config` provides the `Fetch` data source that allows fetching of configuration data using the HTTP protocol (by 
-using the `fetch()` function).
+`wj-config` provides the `Fetch` data source that allows fetching configuration data using the HTTP protocol (by using 
+the `fetch()` function).
 
 ## How To Use the Fetched Data Source
 
@@ -9,8 +9,19 @@ As with all other data sources, there is a specialized `addFetched()` method in 
 with this job.  This function defines four parameters in the form of 2 overloads:
 
 ```typescript
-addFetched(url: URL | (() => URL), required: boolean = true, init?: RequestInit, processFn?: ProcessFetchResponse): IBuilder;
-addFetched(request: RequestInfo | (() => RequestInfo), required: boolean = true, init?: RequestInit, processFn?: ProcessFetchResponse): IBuilder;
+addFetched<NewT extends Record<string, any>>(
+    url: URL | (() => Promise<URL>),
+    required?: boolean,
+    init?: RequestInit,
+    processFn?: ProcessFetchResponse<NewT>
+): IBuilder<MergeResult<T, NewT>>;
+
+addFetched<NewT extends Record<string, any>>(
+    request: RequestInfo | (() => Promise<RequestInfo>),
+    required?: boolean,
+    init?: RequestInit,
+    processFn?: ProcessFetchResponse<NewT>
+): IBuilder<MergeResult<T, NewT>>;
 ```
 
 1. The URL, a `RequestInfo` object, or a function that returns either, pointing to where the configuration data 
@@ -21,7 +32,7 @@ resides.
 
 The first parameter, as with other data sources, can be a function.  This function approach is the recommended 
 approach when doing any form of [conditional configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources) 
-if obtaining the URL or `RequestInfo` object will incur in potentially-wasted CPU cycles.
+if obtaining the URL or `RequestInfo` object will incur in potentially-wasted CPU cycles or RAM.
 
 As seen in the above list, two of the parameters (first and third) are directly related to the use of `fetch()` and 
 are not explained here.  If you would like to know more about them, feel free to learn about 
@@ -44,14 +55,15 @@ For the first part to succeed, the specified host must be accessible, known and 
 
 For the second part to succeed, the HTTP server must send a response of some kind back.
 
-The first part is **not** protected.  If the host name is unknown, an error will occur; if the network goes down or 
-the server is down, an error will occur.  This will stop your code regardless of the value of the `required` 
-parameter.  This parameter only protects for the second part of the fetching operation.
+> Prior to **v2.0.2**, The first part was **not** protected.  If the host name was unknown, an error would occur; if 
+> the network went down or the server was down, an error would occur.  This would have stopped your code regardless of 
+> the value of the `required` parameter.  This parameter only protected against errors during the second part of the 
+> fetching operation.  Now, however, this step is also protected.  This decision was made to allow for easier unit 
+> testing.
 
-The second part, as stated, is "protected" by the `required` parameter.  Once the HTTP server sends a response, the 
-response data is extracted and parsed into an object, which will be the object that will contribute to the final 
-configuration object.  If, however, an error occurs during parsing, or the server responds with HTTP status code 204 
-or a non-200 status code, the value of `required` is consulted:
+Once the HTTP server sends a response, the response data is extracted and parsed into an object, which will be the 
+object that will contribute to the final configuration object.  If, however, an error occurs during parsing, or the 
+server responds with HTTP status code 204 or a non-200 status code, the value of `required` is consulted:
 
 + If `required` is `true`, then an error is thrown.
 + If  `required` is `false`, then the errors are ignored and a blank object (an object with no properties) is returned 
@@ -85,5 +97,5 @@ This functionality enables the use of any data format as long as you are willing
 
 ## Data Requirements
 
-This data source is a helper for the `fetch()` funciton, and all of the data requirements of said function apply, but 
+This data source is a helper for the `fetch()` function, and all of the data requirements of said function apply, but 
 there are no extra requirements or restrictions to be noted here.

@@ -13,7 +13,10 @@ As with all other data sources, there is a specialized `addEnvironment()` method
 assists with this job.  This function defines two parameters in one overload:
 
 ```typescript
-addEnvironment(env: IConfig | (() => ICoreConfig), prefix?: string): IBuilder;
+addEnvironment<NewT extends Record<string, any>>(
+    env: Record<string, ConfigurationValue> | (() => Promise<Record<string, ConfigurationValue>>),
+    prefix?: string
+): IBuilder<MergeResult<T, NewT>>;
 ```
 
 1. The environment object, or a function that returns the environment object.
@@ -22,7 +25,7 @@ addEnvironment(env: IConfig | (() => ICoreConfig), prefix?: string): IBuilder;
 The first one is the main data parameter.  As with all other data sources, it may take the environment object directly 
 or it may take a function that returns the environment object.  The function approach is the recommended approach when 
 doing any form of [conditional configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources) 
-if obtaining the environment object will incur in potentially-wasted CPU cycles.
+if obtaining the environment object will incur in potentially-wasted CPU cycles or RAM.
 
 The second parameter is used to define the prefix the environment variable names must have at the beginning of their 
 names in order to be able to contribute to the final configuration object.  It is not possible to add environment data 
@@ -33,7 +36,8 @@ unintentional reveals of potentially secret data.
 ## Data Requirements
 
 Since this is a specialization of the `Dictionary` data source, all of the data requirements of this ancestor apply 
-here too.  Furthermore, hierarchy **must** be specified with the double underscore (`__`) and a prefix must be used.
+here too.  Furthermore, hierarchy **must** be specified with the double underscore (`__`) and the use of a prefix is 
+mandatory.
 
 ### Ways to Circumvent This Data Source's Restrictions
 

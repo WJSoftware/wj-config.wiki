@@ -11,7 +11,7 @@ As with all other data sources, there is a specialized `addObject()` method in t
 with this job.  This function defines one parameter in the form of 1 overload:
 
 ```typescript
-addObject(obj: ICoreConfig | (() => ICoreConfig)): IBuilder;
+    addObject<NewT extends Record<string, any>>(obj: NewT | (() => Promise<NewT>)): IBuilder<MergeResult<T, NewT>>;
 ```
 
 1. The object to use as configuration data source, or a function that returns said object.
@@ -19,7 +19,7 @@ addObject(obj: ICoreConfig | (() => ICoreConfig)): IBuilder;
 Just like other data sources, the main data argument may be passed directly, or a function that returns it may be used 
 as well.  This function approach is the recommended approach when doing any form of 
 [conditional configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources) if 
-obtaining the object will incur in potentially-wasted CPU cycles.
+obtaining the object will incur in potentially-wasted CPU cycles or RAM.
 
 This data source provides the most flexibility for developers.  The object can be the product of any algorithm.  For 
 example, it can be used to include objects that are the result of reading files.
@@ -30,4 +30,4 @@ sources that provide shortcuts for popular tasks like JSON parsing or data fetch
 
 ## Data Requirements
 
-The only requirement is that the provided object be a non-function, non-array, non-date object.
+The only requirement is that the provided object be a POJO-like object.

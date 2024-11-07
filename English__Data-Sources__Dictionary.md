@@ -58,8 +58,17 @@ As with all other data sources, there is a specialized `addDictionary()` method 
 assists with this job.  This function defines three parameters in the form of 2 overloads:
 
 ```typescript
-addDictionary(dictionary: ICoreConfig | (() => ICoreConfig), hierarchySeparator?: string, prefix?: string): IBuilder;
-addDictionary(dictionary: ICoreConfig | (() => ICoreConfig), hierarchySeparator?: string, predicate?: Predicate<string>): IBuilder;
+addDictionary<NewT extends Record<string, any>>(
+    dictionary: Record<string, ConfigurationValue> | (() => Promise<Record<string, ConfigurationValue>>),
+    hierarchySeparator?: string,
+    prefix?: string
+): IBuilder<MergeResult<T, NewT>>;
+
+addDictionary<NewT extends Record<string, any>>(
+    dictionary: Record<string, ConfigurationValue> | (() => Promise<Record<string, ConfigurationValue>>),
+    hierarchySeparator?: string,
+    predicate?: Predicate<string>
+): IBuilder<MergeResult<T, NewT>>;
 ```
 
 1. The dictionary object, or a function that returns the dictionary object.
@@ -119,7 +128,7 @@ throw an error if it finds a hierarchy (a non-scalar/non-leaf/node property valu
 Hopefully the above list is clear enough as to not need futher explanation.  If anything is unclear, drop an issue in 
 the project's repository.
 
-## Data Parsing
+## Data Type Coercion
 
 This data source is the only out-of-the-box data source that attempts to convert string values to other data types.
 

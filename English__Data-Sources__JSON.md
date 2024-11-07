@@ -10,7 +10,11 @@ As with all other data sources, there is a specialized `addJson()` method in the
 with this job.  This function defines three parameters in the form of 1 overload:
 
 ```typescript
-addJson(json: string | (() => string), jsonParser?: JSON, reviver?: (this: any, key: string, value: any) => any): IBuilder;
+addJson<NewT extends Record<string, any>>(
+    json: string | (() => Promise<string>),
+    jsonParser?: IJsonParser<NewT>,
+    reviver?: (this: any, key: string, value: any) => any
+): IBuilder<MergeResult<T, NewT>>;
 ```
 
 1. The first one is the JSON string or a function that returns the JSON string.
@@ -20,7 +24,7 @@ reviver function, just like the built-in `JSON` parser.
 
 As with other data sources, the main data parameter accepts a function.  This function approach is the recommended 
 approach when doing any form of [conditional configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources) 
-if obtaining the JSON text will incur in potentially-wasted CPU cycles.
+if obtaining the JSON text will incur in potentially-wasted CPU cycles or RAM.
 
 The second parameter is meant to provide a parser object such as the popular `JSON5` parser that allows things like 
 trailing commas and comments in the JSON text.
@@ -42,4 +46,5 @@ const config = await wjConfig()
 ## Data Requirements
 
 The only requirement is that the provided data be a string that represents an object in **JSON** (JavaScript Object 
-Notation).  See the external documentation of the reviver function for any additional requirements.
+Notation), or whatever format/variant the provided parser supports.  See the external documentation of the reviver 
+function for any additional requirements.

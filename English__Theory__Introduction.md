@@ -91,13 +91,13 @@ This is what is happening here:
 1. The main function `wjConfig` is imported.
 2. The base project configuration JSON file `./config.json` is imported.
 3. The list of possible environment names is defined.  This is important and helpful.  Read 
-[The Environment Class](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Class) for 
+[The Environment Object](https://github.com/WJSoftware/wj-config/wiki/English__Theory__The-Environment-Object) for 
 details.
 4. The `wjConfig()` function is executed in order to obtain the builder object.
 5. The builder is given the environment information:  The current environment, coming from the `NODE_ENV` environment 
 variable, and the list of possible environment names.
 6. The base configuration data is added using `addObject()`; the name `Main` is assigned to it for tracing purposes.
-8. The special shortcut function `addPerEnvironment` is used to add data sources for each of the possible environment 
+8. The special shortcut function `addPerEnvironment()` is used to add data sources for each of the possible environment 
 names given to the builder object.
 9. The list of environment variables available through `process.env` are added as the environment data source.
 10. The builder is instructed to build the final configuration object.
@@ -164,9 +164,10 @@ Overrides required for the `Prod` environment:
 ```
 
 Using the above JSON files as configuration sources would yield this as the final configuration object when the 
-`NODE_ENV` environment variable is set to "Dev":
+`NODE_ENV` environment variable is set to `"Dev"`:
 
 ```json
+{
     "app": {
         "title": "My NodeJS App",
         "version": "v1.0.0"
@@ -174,30 +175,33 @@ Using the above JSON files as configuration sources would yield this as the fina
     "database": {
         "server": "localhost",
         "port": 1433,
-        "trustedConnection": true
+        "trustedConnection": true,
         "userId": "sys-id"
     },
     "logging": {
         "minLevel": "verbose"
     }
+}
 ```
 
 And it would look like this for "Prod":
 
 ```json
+{
     "app": {
         "title": "My NodeJS App",
         "version": "v1.0.0"
     },
     "database": {
         "server": "my-prod-server.example.com",
-        "port": 3223
+        "port": 3223,
         "trustedConnection": false,
         "userId": "sys-id"
     },
     "logging": {
         "minLevel": "warning"
     }
+}
 ```
 
 Import `config` from any other module in your project and use it at will.
@@ -235,7 +239,7 @@ module.exports = (async function() {
 
 This does the same thing, but because **CommonJS** modules won't allow top-level awaits, the whole thing needs to be 
 enclosed inside an asynchronous function, and then said function is converted into an IIFE (Immediately-Invoked 
-Function Expression).
+Function Expression) and finally evaluated (as the first "I" in IIFE implies).
 
 Usage is also different:
 
@@ -252,7 +256,7 @@ init();
 
 ### Browser Example
 
-This example would be for browser-based projects.  It works for **React**, **Vue** and many others.
+This example would be for browser-based projects.  It works for **React**, **Svelte**, **Vue** and many others.
 
 ```javascript
 import wjConfig from "wj-config";
@@ -265,7 +269,7 @@ const myListOfEnvironments = [
 ];
 
 const config = await wjConfig()
-    .includeEnvironment(process.env.NODE_ENV, myListOfEnvironments)
+    .includeEnvironment(window.env.APP_ENV, myListOfEnvironments)
     .addObject(mainConfig).name('Main')
     .addPerEnvironment((b, e) => b.addFetched(`/config.${e}.json`))
     .addEnvironment(window.env)
@@ -314,3 +318,12 @@ language, etc.) configuration files.
 + Data source tracing as a debugging tool for configuration values.
 
 Keep reading the Wiki to master this package.
+
+## TypeScript in v3.0.0
+
+**NEW!** Version 3.0.0 of this package is a full re-write of the TypeScript provided within it.  As a result, the final 
+configuration object is now 99% accurate.  The changes, however, are extensive and TypeScript projects need to know a 
+few specific things on how to use and type things while building the configuration object.
+
+Head to the new [TypeScript and wj-config](https://github.com/WJSoftware/wj-config/wiki/English__Theory_TypeScript-and-wj-config) 
+Wiki page for details.

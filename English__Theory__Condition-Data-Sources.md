@@ -10,9 +10,9 @@ conditionally?
 Any developer could probably go with something like this:
 
 ```javascript
-import wjConfig, { Environment } from "wj-config";
+import wjConfig, { buildEnvironment } from "wj-config";
 
-const env = new Environment(window.env.MY_APP_ENVIRONMENT, ['Dev', 'PreProd', 'Prod']);
+const env = buildEnvironment(window.env.MY_APP_ENVIRONMENT, ['Dev', 'PreProd', 'Prod']);
 const builder = wjConfig();
 if (someFunctionThatReturnsTrueIfTheDataSourceShouldBeAdded()) {
     builder.addXXX(...);
@@ -24,13 +24,17 @@ export default await builder
     ;
 ```
 
-The above definitely works, but kills the fluent syntax of the configuration builder.  There's a more succint way of 
-doing this, and is to condition the data sources using the builder's `when()` function:
+The above definitely works, but kills the fluent syntax of the configuration builder.  Furthermore in v3 that had its 
+TypeScript support re-written, the builder variable changes types as sources are added, yielding errors whenever the 
+builder function is re-assigned.
+
+There's a more succint way of doing this, though, and is to condition the data sources using the builder's `when()` 
+function:
 
 ```javascript
-import wjConfig, { Environment } from "wj-config";
+import wjConfig, { buildEnvironment } from "wj-config";
 
-const env = new Environment(window.env.MY_APP_ENVIRONMENT, ['Dev', 'PreProd', 'Prod']);
+const env = buildEnvironment(window.env.MY_APP_ENVIRONMENT, ['Dev', 'PreProd', 'Prod']);
 const config = wjConfig()
     .addXXX(...)
     .when(e => someFunctionThatReturnsTrueIfTheDataSourceShouldBeAdded())
@@ -52,7 +56,7 @@ the same rules.
 ## The Parameter in the Predicate Function of when()
 
 If you read the previous example carefully, you'll notice that the function signature declares the `e` parameter.  But 
-what is this about?  Well, `e` carries the environment object (an object of type `Environment`), but only if a call to 
+what is this about?  Well, `e` carries the environment object (an object of type `IEnvironment`), but only if a call to 
 the builder's `includeEnvironment()` function is made.  If this call does not exist, then `e` will be `undefined`.
 
 Feel free to use the information and functions provided by the environment object to your benefit in any way you see 
@@ -79,12 +83,12 @@ functions:
 
 | Builder Function | Function Argument's Signature | Description |
 | - | - | - |
-| `addComputed()` | () => Object | The function returns the object source of configuration data. |
-| `addDictionary()` | () => Object | The function returns the flat object source of configuration data. |
-| `addEnvironment()` | () => Object | The function returns the flat object with environment variables. |
-| `addFetched()` | () => URL \| RequestInfo | The function returns the URL or RequestInfo object used by `fetch()`. |
-| `addJson()` | () => string | The function returns the JSON source of configuration data.
-| `addSingleValue()` | () => [string, ConfigurationValue] | The function returns a tuple (2-element array) where the first element is the value's key and the second element is the actual configuration value. |
+| `addComputed()` | `() => Object` | The function returns the object source of configuration data. |
+| `addDictionary()` | `() => Object` | The function returns the flat object source of configuration data. |
+| `addEnvironment()` | `() => Object` | The function returns the flat object with environment variables. |
+| `addFetched()` | `() => URL \| RequestInfo` | The function returns the URL or RequestInfo object used by `fetch()`. |
+| `addJson()` | `() => string` | The function returns the JSON source of configuration data. |
+| `addSingleValue()` | `() => [string, ConfigurationValue]` | The function returns a tuple (2-element array) where the first element is the value's key and the second element is the actual configuration value. |
 
 By using a function as the provider of the data source's data one is assured the function will only run if the data 
 source qualifies (passes any conditional set upon it), effectively avoiding the work if the data source won't be 

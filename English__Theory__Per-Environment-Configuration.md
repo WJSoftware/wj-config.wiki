@@ -20,14 +20,14 @@ construction to identify the sources pertinent to the current environment.
 This is how classic per-environment configuration looks like with `wj-config`:
 
 ```javascript
-import wjConfig, { Environment } from `wj-config`;
+import wjConfig, { buildEnvironment } from `wj-config`;
 import mainConfig from './config.json' assert { type: 'json' };
 
-const env = new Environment(process.env.NODE_ENV);
+const env = buildEnvironment(process.env.NODE_ENV);
 
 const config = await wjConfig()
     .addObject(mainConfig).name('Main')
-    .addObject(loadJsonFile(`./config.${env.current.name}.json`))
+    .addObject(loadJsonFile(`./config.${env.current.name}.json`)).name(env.current.name)
     .build();
 
 export default config;
@@ -56,22 +56,22 @@ The heart of conditional per-environment configuration is the `forEnvironment()`
 some sample code:
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)
     .addObject(mainConfig).name('Main')
     .addObject(loadJsonFile('./config.Dev.json'))
-    .forEnvironment('Dev')
+    .forEnvironment('Dev') // Automatically names the data source as "Dev (environment-specific)"
     .addObject(loadJsonFile('./config.PreProd.json'))
-    .forEnvironment('PreProd')
+    .forEnvironment('PreProd') // Automatically names the data source as "PreProd (environment-specific)"
     .addObject(loadJsonFile('./config.Prod.json'))
-    .forEnvironment('Prod')
+    .forEnvironment('Prod') // Automatically names the data source as "Prod (environment-specific)"
     .build();
 
 export default config;
@@ -97,22 +97,24 @@ Of course, if you ever have the need to disable this *environment coverage* chec
 ### Using `addPerEnvironment()`
 
 Ok, so this conditional approach does have its benefits, but it is so wordy!  Agreed.  This is why the builder object 
-provides the  `addPerEnvironment()` function.  It is a *shortcut* function because it gives you, the developer, the 
+provides the `addPerEnvironment()` function.  It is a *shortcut* function because it gives you, the developer, the 
 opportunity to specify all per-environment data sources by using a single function.
 
 This is how the previous example looks like when re-written to use `addPerEnvironment()`:
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)
     .addObject(mainConfig).name('Main')
+    // b: The builder object; e: One of the environment names.
+    // The provided function is called once for each of the defined environment names.
     .addPerEnvironment((b, e) => b.addObject(loadJsonFile(`./config.${e}.json`)))
     .build();
 
@@ -123,7 +125,8 @@ This shortcut function brings the simplicity of the classic approach and the ben
 together.  `addPerEnvironment()` accepts a function that receives two arguments:  The builder object and an 
 environment name from the list of all possible environment names defined in the environment object.  The function you 
 provide will be called once per environment name, effectively covering all possible environments and without the 
-need to risk a typo by repeating the environment names in code.
+need to risk a typo by repeating the environment names in code.  Look closely:  You only had the need to write the 
+environment names once, when defining the `myEnvs` array.
 
 ### A Note About Performance
 
@@ -132,12 +135,12 @@ needed, the conditional examples actually read and load in memory **all** JSON f
 for this, the examples can be re-written as:
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)
@@ -154,12 +157,12 @@ export default config;
 ```
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)

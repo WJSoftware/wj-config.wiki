@@ -1,4 +1,4 @@
-# wj-config's Wiki
+# wj-config's Wiki: v3 Documentation
 
 The wiki is offered in English and Spanish.  Both are currently under development, and are usually updated during the 
 weekends.

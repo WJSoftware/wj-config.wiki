@@ -1,7 +1,7 @@
 # URL-Building Functions
 
 One of the greatest features of `wj-config` is its automatic URL-building functions.  The package adds to the final 
-configuration object functions that, when called, return properly constructed relative or absolute URL's using the 
+configuration object functions that, when called, return properly constructed relative, absolute or full URL's using the 
 data found in the provided configuration data sources.
 
 This feature relieves the developer from all forms of string concatenation chores to create proper URL's, including 
@@ -9,30 +9,30 @@ any need for URL encoding.
 
 ## Including URL-Building Functions
 
-Adding URL functions is a two-part job.  The easiest part is to request the URL-building functions during 
-configuration construction, which is shown in the following example:
+Adding URL functions is a two-part job.  The easiest part is to request the URL-building functions during configuration 
+construction, which is shown in the following example:
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)
     .addObject(mainConfig).name('Main')
     .addPerEnvironment((b, e) => b.addObject(loadJsonFile(`./config.${e}.json`)))
     .addEnvironment(process.env, 'APP_')
-    .createUrlFunctions()
+    .createUrlFunctions('ws')
     .build();
 
 export default config;
 ```
 
-Just by adding the line `.createUrlFunctions()`, the URL functions will be built and will be made available for use 
-through the final configuration object.
+Just by adding the line `.createUrlFunctions(<property>)`, the URL functions will be built and will be made available 
+for use through the final configuration object.
 
 But I suppose this doesn't make much sense right now.  How does the package know where to find the URL information?, 
 or how is the information actually specified?  How does it know how many URL functions are needed?
@@ -43,33 +43,34 @@ thoroughly explained:  How to specify URL data.
 ## The Structure of the URL Configuration Data
 
 It is a common practice to specify URL's through the application's configuration system because, normally, at least 
-part of the data needed to build the URL's is environment-specific.  For example, it is a very common thing to 
-require a different host name across the different environments.
+part of the data needed to build the URL's is environment-specific.  For example, it is a very common thing to require 
+a different host name across the different environments.
 
 URL-building functions use the information found in very specific sections of the final configuration object to work 
 its magic.
 
-When `createUrlFunctions()` is called without any arguments, the builder will assume the default:  All URL information 
-is found under the root property named `ws` (stands for `web services`).  This means that the builder expects that the 
-value of the `ws` property be an object, and that sub-objects found in its properties may or may not contain 
-particular properties that trigger the creation of the URL-building functions.
+When `createUrlFunctions()` is called, one must specify the property or property names in the configuration object that 
+contains all URL information.  This means that the builder expects that all properties specified in its first argument 
+are objects, and that sub-objects found in its properties may or may not contain particular properties that trigger the 
+creation of the URL-building functions.
 
 That's a mouthful.  Let's disect this finer.
 
 ### Reserved Properties for URL-Building
 
 The following are reserved properties while in the context of URL-building functions (when the properties are direct 
-properties of the `ws` object, or any sub-object in its hierarchy):
+properties of the objects specified in the call to `createUrlFunctions()`, or any sub-objects in their hierarchies):
 
 | Property | Data Type | Default | Description |
 | :- | :- | :- | :- |
-| `host` | String | | Desired host name.  When  present, **absolute** URL's are created. |
+| `host` | String | | Desired host name.  When  present, **full** URL's are created. |
 | `scheme` | String | http | URL scheme. |
 | `port` | Number | | Port number.  Don't specify if the URL is meant to use the scheme's default port number. |
 | `rootPath` | String | | Optional root path.  Despite having "root" in its name, is relative to its position in the hierarchy. |
 
-These properties will trigger the creation of URL-building functions starting at the node where the property(ies) 
-is(are) found.  All sub-nodes will have this node as its URL root node.
+Any of these properties will trigger the creation of URL-building functions starting at the node where the property(ies) 
+is(are) first found.  All sub-nodes will have this node as its URL root node.  This is important:  URL-building assumes 
+incremental, hierarchical construction of URL's.
 
 ---
 
@@ -94,7 +95,7 @@ Ok, great.  Now we know how to trigger URL-building function creation.  Let's ap
 
 The JSON above fulfills what we have learned so far:
 
-1. It defines the `ws` root property.
+1. It defines the `ws` root property where we want to specify URL data.
 2. There are 2 sub-objects in its (`ws`'s) hierarchy, each using the special `host` and `scheme` properties.
 
 > **NOTE**:  The example has added the `externalApis` intermediate object merely to demonstrate that the special 
@@ -146,7 +147,8 @@ So what's next?  Define specific URL's.  Let's ammend the configuration JSON:
 }
 ```
 
-We have now added a third property to our sub-objects.  This property name is **not** special in any way, and we could have used pretty much any other name, such as `start` or `dog`.
+We have now added a third property to our sub-objects.  This property name is **not** special in any way, and we could 
+have used pretty much any other name, such as `start` or `dog`.
 
 Whenever a property of type `string` that is not a reserved property is found within the URL root node or any sub-node 
 is automatically transformed to a URL-building function that uses its string value as **path segment**.  Because our 
@@ -265,22 +267,24 @@ kind of setup.
 
 Keep reading.  We still only covered the very basics of this functionality.
 
-## Configuring Absolute and Relative URL's
+## Configuring Full, Absolute and Relative URL's
 
-Server-sided JavaScript usually needs absolute URL's, while browser-sided JavaScript usually requires relative URL's.
+Server-sided JavaScript usually needs full URL's, while browser-sided JavaScript usually requires relative or absolute 
+URL's.  The exception is when writing a NodeJS web server that creates dynamic HTML.  In this case, one probably needs 
+absolute or relative URL's.
 
-To configure absolute URL's, specify the `host` property.  The `scheme` and `port` properties are ignored if there is 
-no host specification.
+To configure full URL's, specify the `host` property.  The `scheme` and `port` properties are ignored if there is no 
+host specification.
 
-To create relative URL's, simply don't specify `host`, `scheme` or `port`.  To trigger the URL-building function 
-creation process you may add the `rootPath` value.  If you do not need a root path defined, simply define `rootPath` 
-with either an empty string or a single slash (`/`).
+To create absolute or relative URL's, simply don't specify `host`, `scheme` or `port`.  To trigger the URL-building 
+function creation process you may add the `rootPath` value.  If you do not need a root path defined, simply define 
+`rootPath` with either an empty string or a single slash (`'/'`).
 
-## Browser Only:  Configuring Absolute URL's with `location.hostname`
+## Browser Only:  Configuring Full URL's with `location.hostname`
 
 Some browser applications may want to utilize the host name of the application but change the protocol.  The typical 
-example would be to start a web sockets communication.  We don't want to specify a host in configuration, but we want 
-to specify the scheme to that of web sockets (`wss`).
+example would be to start web sockets communication.  We don't want to specify a host in configuration, but we want to 
+specify the scheme to that of web sockets (`wss`).
 
 Well, `wj-config` is prepared for this.  Whenever your code is running in the browser and the scheme or port numbers 
 are specified without a host, `wj-config` will create an absolute URL using the current host name read from
@@ -318,8 +322,9 @@ const liveChatUrl = config.ws.sockets.support.liveChat(); // wss://my.example.co
 
 > **IMPORTANT**:  Once the URL root node has been identified by the presence of the `host`, `scheme`, `port` or 
 `rootPath` properties, said properties will not re-trigger re-definition of the URL root node.  This means that 
-sub-nodes that declare `host`, `scheme` or `port` properties are ignored, and only `rootPath` values will work by 
-being appended to the built URL's.  This is why the example uses two sub-nodes in different branches.
+sub-nodes that declare `host`, `scheme` or `port` properties are ignored, and only `rootPath` values will work by being 
+appended to the built URL's as additional path segments.  This is why the example uses two sub-nodes in different 
+branches.
 
 ## URL's with Replaceable Route Values
 
@@ -331,7 +336,7 @@ fully compliant URL's.
 
 The first thing to do is define URL's.  We will use a ficticious RESTful api for this purpose.
 
-The following would be a browser-sided (React, Vue, Preact, etc.) configuration that defines *relaltive* URL's:
+The following would be a browser-sided (React, Vue, Preact, etc.) configuration that defines *absolute* URL's:
 
 ```json
 {
@@ -373,9 +378,9 @@ functions:
 
 These unusual-looking URL's are not what we want:  What are these brace-enclosed pieces of text?  These brace-enclosed 
 strings of text are **replaceable route values**.  How can we replace these with actual user and order identifiers, 
-which is what we really need?  Quite simply, actually.  There are 2 ways to obtain the desired result:  Pass an object 
+which is what we really need?  Quite simply, actually.  There are 3 ways to obtain the desired result:  Pass an object 
 that serves as dictionary, or pass a function that receives the replaceable route value name and returns the desired 
-replacement value.  Let's see an example:
+replacement value, or pass an array of values.  Let's see an example:
 
 ```javascript
 import config from './config.js';
@@ -384,6 +389,8 @@ const userId = 123;
 let getUserUrl = null;
 // Pass an object to be used as dictionary:
 getUserUrl = config.ws.api.users.get({ id: userId });
+// Pass an array:
+getUserUrl = config.ws.api.users.get([ userId ]);
 // Pass a function:
 getUserUrl = config.ws.api.users.get(n => {
     switch (n) {
@@ -404,8 +411,7 @@ Which method to use is entirely up to the consumer of the package; just choose w
 > **NOTE**:  While we call these *replaceable **route** values*, they may also appear in query strings as seen in the 
 example for `ws.api.orders.searchByUser`.
 
-Replacing the values like this gets you properly URL-encoded values.  You don't need to worry about the encoding 
-yourself.
+Replacing the values like this creates URL-compliant URL's.  You don't need to worry about the encoding yourself.
 
 You may also have guessed that a single URL may have more than one replaceable value.  Add the replaceable route 
 values you need.  This is no problem.  Just make sure to properly name each one, and yes, you may use the same name 
@@ -414,12 +420,11 @@ logic in the replacement value function to deal with this duplication.  All this
 
 ### Defining the URL-Building Data Location
 
-So far we have included all URL-building data under the root property `ws` because that is the default property name 
-`wj-config` will look for when asked to create URL-building functions.  This, however, is just a default value.  One 
-may specify any other name, or even any number of other names.  This specification is done while configuring the 
-configuration builder, especifically with the `createUrlFunctions()` function.
+So far we have included all URL-building data under a single root property `ws`.  One may specify any other name, or 
+even any number of other names.  This specification is done while configuring the configuration builder, especifically 
+with the `createUrlFunctions()` function.
 
-`createUrlFunctions()` accepts two parameters, the first of which can be used to specify where to look for 
+`createUrlFunctions()` accepts two parameters, the first of which must be used to specify where to look for 
 URL-building data.  We could simplify the JSON we did about the ficticious RESTful API this way:
 
 ```json
@@ -444,12 +449,12 @@ URL-building data.  We could simplify the JSON we did about the ficticious RESTf
 We pretty much stripped away the `ws` object and rooted the `api` object.  You would then construct like this:
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)
@@ -481,12 +486,12 @@ value's name.  To continue with the NodeJS Express syntax example, you could do 
 configuration object:
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)

@@ -16,12 +16,12 @@ hierarchical configuration object.
 Let's write a quick example:
 
 ```javascript
-import wjConfig, { Environment } from 'wj-config';
+import wjConfig, { buildEnvironment } from 'wj-config';
 import mainConfig from './config.json' assert { type: 'json' };
 
 const myEnvs = [ 'Dev', 'PreProd', 'Prod' ];
 
-const env = new Environment(process.env.NODE_ENV, myEnvs);
+const env = buildEnvironment(process.env.NODE_ENV, myEnvs);
 
 const config = await wjConfig()
     .includeEnvironment(env)
@@ -59,8 +59,8 @@ The second condition probably requires a bit more explanation, so read the next 
 ### Specifying the Hierarchy of an Environment Variable
 
 As you know by now, `wj-config` produces a *hierarchical* configuration object.  This means that the final 
-configuration object contains properties, and said properties may be an object with sub-properties, and so on until 
-the end of time.
+configuration object contains properties, and said properties may be objects with sub-properties, and so on until the 
+end of time.
 
 This hierarchical nature is not available in system environment variables.  The collection of environment variables is 
 a flat collection of key/value pairs.  Therefore, in order to allow an environment variable to specify its 
@@ -86,7 +86,7 @@ As example, let's describe a final configuration object:
 In our example, we have a section called `db` that contains database connection information.  The database connection 
 cannot be anonymous and therefore requires username and password, but the password cannot be saved into any JSON file 
 due to security concerns, and instead we want it injected via an environment variable.  The question is:  What must we 
-name this environment variable so the final configuration object has the password in the desired path?   The desired 
+name this environment variable so the final configuration object has the password in the desired path?  The desired 
 path, in case is not clear, is `db.password`.
 
 Simple:  The environment variable's name must be `<prefix>db__password`, where `<prefix>` is whatever prefix was 
@@ -105,6 +105,5 @@ at the configuration root with the value `'Hi!'` (a string value).
 ## Data Type Coercion
 
 The environment variables data source is a specialized dictionary data source.  Dictionary data sources undergo data 
-type coercion, and therefore environment variable values do too.  Read the details [here](
-    2do
-).
+type coercion, and therefore environment variable values do too.  Read the details 
+[here](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__Dictionary/#data-type-coercion).

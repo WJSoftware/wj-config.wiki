@@ -1,0 +1,35 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "Contents\n\n{{{subitems}}}\n"
+  },
+  "rules": {
+    "exclude": [
+      "Home.md"
+    ],
+    "order": [
+      "English__Theory__Introduction.md",
+      "English__Theory__The-Environment-Class.md",
+      "English__Theory__The-Environmennt-Class.md",
+      "English__Theory__Per-Environment-Configuration.md",
+      "English__Theory__Using-Environmennt-Variables-as-Data-Source.md",
+      "English__Theory__URL-Building-Functions.md",
+      "English__Theory__Condition-Data-Sources.md",
+      "English__Theory__Per-Trait-Configuration.md",
+      "English__JavaScript-Concepts__Top-Level-Await.md",
+      "English__Theory__Data-Source-Tracing.md",
+      "English__Data-Sources__Dictionary.md",
+      "English__Data-Sources__Environment.md",
+      "English__Data-Sources__Fetched.md",
+      "English__Data-Sources__JSON.md",
+      "English__Data-Sources__Object.md",
+      "English__Data-Sources__Single-Value.md"
+    ]
+  },
+  "separator": "__",
+  "linkTemplate": "https://github.com/WJSoftware/wj-config/wiki/%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": false,
+  "menuOnly": true
+}

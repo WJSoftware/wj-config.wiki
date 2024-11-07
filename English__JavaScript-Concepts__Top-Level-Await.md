@@ -71,5 +71,5 @@ export default defineConfig({
 })
 ```
 
-The part that enables top-level await is the `/build/target` one.  By targetting EcmaScript 2022, you are granted 
+The part that enables top-level await is the `build.target` one.  By targetting EcmaScript 2022, you are granted 
 top-level await.  Yes, other values may grant it too, such as `esnext`.

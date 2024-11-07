@@ -1,8 +1,8 @@
 # Single Value Data Source
 
 The `Single Value` data source is just a specialization of the [Dictionary](https://github.com/WJSoftware/wj-config/wiki/English__Data-Sources__Dictionary) 
-data source.  This data source accepts a key name and a value, and internally creates a dictionary object with a 
-single property (the provided key and value).
+data source.  This data source accepts a key and a value, and internally creates a dictionary object with a single 
+property (the provided key and value).
 
 ## How To Use the Single Value Data Source
 
@@ -10,8 +10,16 @@ As with all other data sources, there is a specialized `addSingleValue()` method
 assists with this job.  This function is defined with two overloads:
 
 ```typescript
-addSingleValue(path: string, value?: ConfigurationValue, hierarchySeparator: string = ':'): IBuilder;
-addSingleValue(dataFn: () => [string, ConfigurationValue], hierarchySeparator: string = ':'): IBuilder;
+addSingleValue<NewT extends Record<string, any>>(
+    path: string,
+    value?: ConfigurationValue,
+    hierarchySeparator?: string
+): IBuilder<MergeResult<T, NewT>>;
+
+addSingleValue<NewT extends Record<string, any>>(
+    dataFn: () => Promise<[string, ConfigurationValue]>,
+    hierarchySeparator?: string
+): IBuilder<MergeResult<T, NewT>>;
 ```
 
 For both overloads, the last parameter (`hierarchySeparator`) is used to specify the string used inside the key to 
@@ -23,7 +31,7 @@ For the second overload, the developer provides a function that, once executed, 
 with two elements) where the first value is the key, and the second one is the value.  This function approach is the 
 recommended approach when doing any form of 
 [conditional configuration](https://github.com/WJSoftware/wj-config/wiki/English__Theory__Condition-Data-Sources) if 
-obtaining the key or value will incur in potentially-wasted CPU cycles.
+obtaining the key or value will incur in potentially-wasted CPU cycles or RAM.
 
 ## Data Requirements
 

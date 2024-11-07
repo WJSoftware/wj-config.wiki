@@ -42,7 +42,7 @@ The example is a typical enumeration definition in JavaScript using hexadecimal 
 those values has only one bit lit.  The enumeration would typically be exported as a module and imported wherever is 
 needed.
 
-The idea is to grant the current environment a numerical value for its `traits` property that contain all the traits 
+The idea is to grant the current environment a numerical value for its `traits` property that contains all the traits 
 the environment has.  For example, the decimal value `7` (hexadecimal `0x7`) has the 3 least significant bits lit, and 
 is therefore the combination of `Trait1`, `Trait2` and `Trait3`.  Similarly a decimal value of `20` (hexadecimal 
 `0x14`) is the combination of `Trait3` and `Trait5`.
@@ -73,7 +73,7 @@ This is explained in full [here](https://github.com/WJSoftware/wj-config/wiki/En
 and its example is reproduced here, including this time the parsing one would do for string traits:
 
 ```javascript
-import wjConfig, { Environment, EnvironmentDefinition } from "wj-config";
+import wjConfig, { buildEnvironment, EnvironmentDefinition } from "wj-config";
 import mainConfig from './config.json';
 
 // Numerical traits (someEnvironmentVariable = 7):
@@ -82,7 +82,7 @@ const myCurTraits = parseInt(someEnvironmentVariable);
 const myCurTraits = JSON.parse(`[${someEnvironmentVariable}]`);
 const curEnv = new EnvironmentDefinition('myCurrentEnvironment', myCurTraits);
 // Pass the current environment definition as first argument.
-const env = new Environment(curEnv, [
+const env = buildEnvironment(curEnv, [
     'Dev',
     'PreProd',
     'Prod'
@@ -96,7 +96,6 @@ const config = await wjConfig()
 export default config;
 ```
 
-
 ## Doing Per-Trait Configuration
 
 Now that all the pre-requisites are covered, it is time to board the main topic, which is how to add data sources 
@@ -107,12 +106,12 @@ environment's `hasAllTraits()` and `hasAnyTrait()` functions:  `whenAllTraits()`
 
 Just like the `when()` function, `whenAllTraits()` and `whenAnyTrait()` apply to the last-added data source and they 
 must be called immediately after adding the data source, or immediately after naming the data source.  Unlike the 
-`when()` function, the call to the builder's `includeEnvironment()` is **required**.  If `includeEnvironment()` is not 
-called, the builder's `build()` function will throw an error.
+`when()` function, the call to the builder's `includeEnvironment()` function is **required**.  If `includeEnvironment()` 
+is not called, the builder's `build()` function will throw an error.
 
-Just as the environment's `hasAllTraits()` returns `true` if the current environment's traits include **all** listed 
-traits, applying `whenAllTraits()` will instruct the builder to only include the last-added data source if the current 
-environment's traits include **all** of the listed traits.
+Just as the environment's `hasAllTraits()` function returns `true` if the current environment's traits include **all** 
+listed traits, applying `whenAllTraits()` will instruct the builder to only include the last-added data source if the 
+current environment's traits include **all** of the listed traits.
 
 A similar explanation applies to `whenAnyTrait()`, where the last-added data source is included if the current 
 environment's traits include **any** of the listed traits.
@@ -120,13 +119,13 @@ environment's traits include **any** of the listed traits.
 This is how you would add a fetched data source if the current environment has traits 2 and 3:
 
 ```javascript
-import wjConfig, { Environment, EnvironmentDefinition } from "wj-config";
+import wjConfig, { buildEnvironment, EnvironmentDefinition } from "wj-config";
 import myTraits from "./myTraits.js";
 import mainConfig from "./config.json";
 
 const envTraits = parseInt(window.env.APP_ENVTRAITS);
 const ed = new EnvironmentDefinition(window.env.APP_ENVIRONMENT, envTraits);
-const env = new Environment(ed, ['Dev', 'PreProd', 'Prod']);
+const env = buildEnvironment(ed, ['Dev', 'PreProd', 'Prod']);
 const config = wjConfig()
     .addObject(mainConfig).name('Main')
     .addFetched('./config.T2-3.json').name('T2 + T3 Config')
